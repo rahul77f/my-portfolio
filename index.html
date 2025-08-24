@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Meta and Title -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamada Rahul - Frontend Developer</title>
+  <style>
+    /* Global styles and smooth scroll */
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      /* Futuristic background with gradient and fixed attachment */
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(145deg, #0f0f0f, #1e1e1e);
+      background-attachment: fixed;
+      color: #f5f5f5;
+      transition: background 0.6s ease-in-out, color 0.6s ease-in-out;
+    }
+
+    nav {
+      /* Sticky top nav bar with neon green underline */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(20, 20, 20, 0.95);
+      padding: 10px 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 20px;
+      border-bottom: 2px solid #2ecc71;
+    }
+
+    nav a {
+      /* Navigation link style */
+      color: #aefdc4;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      /* Hover glow for nav links */
+      color: #ffffff;
+      text-shadow: 0 0 8px #2ecc71;
+    }
+
+    .section {
+      padding: 140px 15% 120px;
+      max-width: 1400px;
+      margin: 120px auto;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    .section:nth-of-type(2) {
+      animation-delay: 0.3s;
+    }
+
+    .section:nth-of-type(3) {
+      animation-delay: 0.6s;
+    }
+
+    .section:nth-of-type(4) {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      /* Hero layout: flex-based with animation */
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero img {
+      width: 320px;
+      border-radius: 12px;
+      animation: floatImage 6s ease-in-out infinite;
+    }
+
+    @keyframes floatImage {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    h1 {
+      font-size: 4.5em;
+      margin-top: -40px;
+    }
+
+    h2,
+    h3 {
+      font-weight: normal;
+      text-align: center;
+    }
+
+    .taglines {
+      font-size: 1.3em;
+      line-height: 2em;
+    }
+
+    .about,
+    .projects,
+    .contact {
+      margin-top: 40px;
+    }
+
+    .about p {
+      font-size: 1.5em;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      line-height: 1.9em;
+    }
+
+    .project {
+      margin-bottom: 50px;
+    }
+
+    .contact img {
+      width: 200px;
+      border-radius: 12px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    a {
+      color: #ccc;
+      text-decoration: none;
+      position: relative;
+    }
+
+    a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background: #ccc;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .animated-lines .line {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: revealLine 1s ease forwards;
+    }
+
+    .animated-lines .line:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+
+    .animated-lines .line:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
+    .animated-lines .line:nth-child(3) {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes revealLine {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 0%, rgba(0, 255, 128, 0.05) 0%, transparent 70%),
+        radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 60%, rgba(255, 0, 255, 0.05) 0%, transparent 50%);
+      z-index: -1;
+      animation: backgroundPulse 20s infinite alternate ease-in-out;
+    }
+
+    @keyframes backgroundPulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.05);
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav
+    style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color: rgba(20, 20, 20, 0.95); border-bottom: 2px solid #2ecc71;">
+    <div style="display: flex; gap: 20px;">
+      <a href="#about">About Me</a>
+      <a href="#projects">My Projects</a>
+      <a href="#education">Educated At</a>
+      <a href="#skills">Skills</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact Me</a>
+      <a href="#talk">Talk to Me</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 15px; margin-right: 40px;">
+      <a href="https://github.com/rahul77f" target="_blank" title="GitHub">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"
+          style="width: 24px; height: 24px; filter: invert(100%) brightness(150%);">
+      </a>
+      <a href="https://www.linkedin.com/in/rahul-tamada/" target="_blank" title="LinkedIn">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn"
+          style="width: 24px; height: 24px;">
+      </a>
+      <a href="assets/RAHUL TAMADA Resume (1).pdf" download
+        style="color:#00f7ff; font-weight:bold; text-decoration: none; font-size: 1em;">Resume</a>
+    </div>
+
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="section hero">
+    <div>
+      <h1>TAMADA RAHUL</h1>
+      <h2 style="font-size: 1.8em; margin-top: -60px;">FRONTEND DEVELOPER</h2>
+      <div class="taglines animated-lines">
+        <p class="line">Code. Design. Polish. Repeat</p>
+        <p class="line">Designing tomorrow's web today</p>
+        <p class="line">Interactive, intuitive, and responsive.</p>
+        <p><a href="#about">About Me</a></p>
+      </div>
+    </div>
+    <img src="assets/IMG-20250317-WA0030.jpg" alt="Rahul Image">
+  </section>
+
+  <!-- About Me -->
+  <section class="section about" id="about">
+    <h2>About Me</h2>
+    <p>
+      I am a B.Tech student at GIET Engineering College with a strong passion for full-stack development.
+      On the <strong>backend</strong>, I work with <strong>Java and Spring Tool Suite</strong> to build scalable and
+      secure applications,
+      integrating databases like <strong>MySQL</strong> for robust data management.
+      On the <strong>frontend</strong>, I develop interactive and modern web applications using <strong>Angular in
+        Visual Studio Code</strong>,
+      ensuring responsive design and smooth user experiences.
+      I also use <strong>Git</strong> for version control and follow clean coding practices to deliver efficient
+      solutions.
+      My goal is to continuously learn, innovate, and become a well-rounded developer capable of building complete
+      end-to-end projects.
+    </p>
+  </section>
+
+  <!-- My Projects -->
+  <section class="section projects" id="projects" style="font-size: 1.3em;">
+    <h2>My Projects</h2>
+    <div class="project">
+      <h3>1 : Two-Factor ATM Authentication System</h3>
+      <strong>Technologies: Python, OpenCV, NumPy, Pickle, Tkinter</strong>
+      <ul>
+        <li>Developed a secure ATM system with facial recognition and PIN verification.</li>
+        <li>Trained a 92%-accurate OpenCV model; serialized with Pickle.</li>
+        <li>Built a Tkinter GUI simulating 100+ transactions with error handling and threat testing.</li>
+      </ul>
+      <p>Feb 2025 - March 2025</p>
+    </div>
+    <div class="project">
+      <h3>2 : CertiPortal – Certificate Request Web App</h3>
+      <strong>Technologies: Java, JSP, Servlets, MySQL, JDBC, Bootstrap</strong>
+      <ul>
+        <li>Built a full-stack certificate request portal for students to apply, upload documents, and track status in
+          real time.</li>
+        <li>Designed 6+ MySQL tables with JDBC integration to manage roles, files, approvals, and feedback.</li>
+        <li>Tested 50+ workflows, cutting processing time by 60% and enhancing data accuracy and traceability.</li>
+      </ul>
+      <p>Feb 2025 - March 2025</p>
+    </div>
+  </section>
+
+  <!-- Education Timeline -->
+  <section class="section" id="education" style="font-size: 1.4em;">
+    <h2>Educated At</h2>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; text-align: center;">
+      <div
+        style="flex: 1; min-width: 250px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 20px; box-shadow: 0 0 10px rgba(255,255,255,0.1);">
+        <h3>SSC</h3>
+        <p>Montessori High School</p>
+        <p><em>2019 - 2020</em></p>
+      </div>
+      <div
+        style="flex: 1; min-width: 250px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 20px; box-shadow: 0 0 10px rgba(255,255,255,0.1);">
+        <h3>Intermediate</h3>
+        <p>Sri Chaitanya Junior College</p>
+        <p><em>2020 - 2022</em></p>
+      </div>
+      <div
+        style="flex: 1; min-width: 250px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 20px; box-shadow: 0 0 10px rgba(255,255,255,0.1);">
+        <h3>B.Tech</h3>
+        <p>GIET Engineering College</p>
+        <p><em>2022 - 2026</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills with original tech logos -->
+  <section class="section" id="skills">
+    <h2>Skills</h2>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 40px;">
+      <div style="text-align: center; flex: 1; min-width: 150px; max-width: 200px;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"
+          style="width: 100px; height: 100px;" />
+        <p style="font-size: 1.2em; margin-top: 10px;">HTML5</p>
+      </div>
+      <div style="text-align: center; flex: 1; min-width: 150px; max-width: 200px;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"
+          style="width: 100px; height: 100px;" />
+        <p style="font-size: 1.2em; margin-top: 10px;">CSS3</p>
+      </div>
+      <div style="text-align: center; flex: 1; min-width: 150px; max-width: 200px;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"
+          style="width: 100px; height: 100px;" />
+        <p style="font-size: 1.2em; margin-top: 10px;">Java</p>
+      </div>
+      <div style="text-align: center; flex: 1; min-width: 150px; max-width: 200px;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"
+          style="width: 100px; height: 100px;" />
+        <p style="font-size: 1.2em; margin-top: 10px;">Python</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume download + preview -->
+  <section class="section" id="resume">
+    <h2>Resume</h2>
+    <div style="display: flex; justify-content: center; margin-top: 30px;">
+      <a href="assets/RAHUL TAMADA Resume (1).pdf" download
+        style="padding: 14px 30px; background-color: rgba(0, 255, 200, 0.1); border: 2px solid #00f7ff; color: #00f7ff; border-radius: 12px; font-size: 1.2em; text-decoration: none; font-weight: bold; box-shadow: 0 0 12px rgba(0, 247, 255, 0.3); transition: all 0.4s ease-in-out;">
+        📄 Download Resume
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact section with image -->
+  <section class="section contact" id="contact">
+    <h2 style="font-size: 2.5em; text-align: left; margin-bottom: 40px;">Contact</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between;">
+      <div style="flex: 1; min-width: 280px;">
+        <p><strong>Email</strong><br><a href="mailto:rahultamada2004@gmail.com"
+            style="color: #aefdc4; text-decoration: underline;">rahultamada2004@gmail.com</a></p>
+        <p><strong>Mobile Number</strong><br><a href="tel:9398789412"
+            style="color: #aefdc4; text-decoration: underline;">9398789412</a></p>
+        <p><strong>Address</strong><br>Telangana, Hyderabad, Kukatpally, Papireddy Nagar, 4-41-539/1</p>
+      </div>
+      <div style="flex: 1; min-width: 200px; text-align: center;">
+        <img src="assets/IMG-20250317-WA0030.jpg" alt="Rahul Contact Image"
+          style="width: 240px; border-radius: 12px; animation: pulse 2s infinite;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Talk to Me form section -->
+  <section class="section" id="talk">
+    <h2>Talk to Me</h2>
+    <form id="contactForm" style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+      <input type="text" name="from_name" placeholder="Your Name" required
+        style="padding: 10px; border-radius: 8px; border: none; font-size: 1em;" />
+      <input type="email" name="from_email" placeholder="Your Email" required
+        style="padding: 10px; border-radius: 8px; border: none; font-size: 1em;" />
+      <input type="tel" name="from_phone" placeholder="Your Mobile Number" required
+        style="padding: 10px; border-radius: 8px; border: none; font-size: 1em;" />
+      <textarea name="message" placeholder="Your Message" rows="5"
+        style="padding: 10px; border-radius: 8px; border: none; font-size: 1em;"></textarea>
+      <button type="submit"
+        style="padding: 12px; background-color: #00f7ff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">
+        Send Message
+      </button>
+    </form>
+    <p id="formStatus" style="text-align:center; margin-top:15px; font-size:1.1em;"></p>
+  </section>
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function () {
+      emailjs.init("RcK4b7SdyvcSosBCY"); // 🔑 Replace with your Public Key
+    })();
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      emailjs.sendForm("service_ohyqw8s", "template_pojh3al", this)
+        .then(function () {
+          document.getElementById("formStatus").innerText = "✅ Message sent successfully!";
+        }, function (error) {
+          document.getElementById("formStatus").innerText = "❌ Failed to send. Try again.";
+          console.log("FAILED...", error);
+        });
+    });
+  </script>
+
+</body>
+
+</html>
